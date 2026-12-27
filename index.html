@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHY 132 İç Hastalıkları kura olasılıkları</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8f8;--card:#fff;--ink:#17282d;--mut:#586a70;--line:#d9e1e2;--acc:#17705f;--heat:31,150,125}
+@media(prefers-color-scheme:dark){:root{--bg:#10191c;--card:#18252a;--ink:#e6eef0;--mut:#9db0b6;--line:#2c3d43;--acc:#62cdb6;--heat:40,150,128}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 16px 64px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.25rem;margin:40px 0 4px}
+p{margin:0 0 12px;max-width:70ch}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+label{display:block}
+select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.riv{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}.riv input{width:72px}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row select{width:100%}.row b{font-variant-numeric:tabular-nums;font-size:1.15rem}
+.res{text-align:right}.res small{display:block;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0}.tools input[type=search]{flex:1 1 240px}
+.chk{display:flex;gap:8px;align-items:center}
+.wrap{overflow:auto;max-height:75vh;padding:0}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--card);border-bottom:2px solid var(--line);padding:0;z-index:1}
+th button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 8px;width:100%;text-align:center;font-weight:600;font-size:.875rem;white-space:nowrap}
+th button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+th:first-child button,td:first-child{text-align:left;padding-left:16px}
+th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort=ascending] button::after{content:" ↑"}
+td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}
+td:first-child{min-width:220px;font-size:.9rem}td.z{color:var(--mut)}
+@media(max-width:560px){.row{grid-template-columns:20px minmax(0,1fr)}.res{grid-column:2;text-align:left}td:first-child{min-width:160px}}
+</style>
+</head>
+<body>
+<main>
+<h1>DHY 132 İç Hastalıkları kura olasılıkları</h1>
+<p class="mut">64 hastane, 81 kadro, 80 kişi. Tercihlerin 27.12.2026 saat 21:52 civarındaki hâline göre.</p>
+
+<h2>Listenizi deneyin</h2>
+<p class="mut">1. tercih Gaziantep Ersin Arslan. Şu an kadrosu kadar kişi yazdığı için kesin geliyor. Yeni rakip eklenirse 2-5. tercihler devreye girer.</p>
+<div class="card">
+<div class="riv"><label for="riv">1. tercihe eklenen yeni rakip sayısı</label><input id="riv" type="number" min="0" max="80" value="1"></div>
+<div id="list"></div>
+</div>
+
+<h2>Hangi hastane, kaçıncı sırada, hangi ihtimalle gelir?</h2>
+<p class="mut">2-5. sıra oranları, o tura kadar yerleşememiş olmanız hâlinde geçerlidir. Sıralamak için başlığa tıklayın.</p>
+<div class="tools"><input type="search" id="q" placeholder="Hastane veya il ara" aria-label="Hastane veya il ara"><label class="chk"><input type="checkbox" id="open" checked>Yalnızca 2. turda şansı olanlar</label><span id="n" class="mut" role="status"></span></div>
+<div class="card wrap"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+
+<h2>Nasıl hesaplandı?</h2>
+<p>Her turda bir hastaneye, onu o sırada yazmış ve hâlâ açıkta olanlar arasından kura çekilir. Boş kalan kadro sonraki tura geçer. 1. sıra oranı kadronun, sizinle birlikte 1. sıraya yazan kişi sayısına bölümüdür.</p>
+<p>Tablodaki 2-5. sıra oranları 1.000.000 kuralık simülasyondan gelir ve 1. tercihin yeni bir rakip yüzünden kaybedildiğini varsayar. Yukarıdaki hesaplayıcı 20.000 kurayı bu sayfada çeker, bu yüzden sonuç 1 puan kadar oynayabilir. Tercihler değişirse oranlar da değişir.</p>
+</main>
+<script>
+const D=[{"h":"ADANA CEYHAN DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[0],[],[],[1],[],[],[],[],[],[]]},{"h":"ADIYAMAN DEVLET HASTANESİ","q":4,"p":[0,0,0,0],"t":[[2,3,4,5],[6],[],[7],[],[],[],[],[],[]]},{"h":"AĞRI EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0.5832,0.125,0,0],"t":[[],[8,9,10,11],[12,13],[14,15],[],[],[],[16],[],[]]},{"h":"AĞRI PATNOS DEVLET HASTANESİ","q":1,"p":[1,0.9373,0.8368,0.799],"t":[[],[],[8,17,18,10],[19],[20],[21],[],[],[],[]]},{"h":"AKSARAY EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[22],[],[23],[],[],[],[],[],[],[]]},{"h":"ANTALYA KORKUTELİ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[8,24],[],[],[],[],[17],[25],[26],[],[]]},{"h":"ATATÜRK ÜNİVERSİTESİ","q":1,"p":[0,0,0,0],"t":[[27],[],[],[],[],[],[],[],[],[]]},{"h":"BALIKESİR BALYA İLÇE DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[28,29,25],[],[],[],[],[],[26],[],[17],[]]},{"h":"BATMAN EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[30],[],[],[28,31],[2],[],[],[],[],[]]},{"h":"BATMAN SASON DEVLET HASTANESİ","q":1,"p":[0.3982,0.0556,0.0556,0.0556],"t":[[],[26,32,29,33],[2],[34],[35],[],[],[],[],[]]},{"h":"BAYBURT DEVLET HASTANESİ","q":1,"p":[0.7556,0.4825,0.434,0.434],"t":[[],[36,37,38],[39,40,41,42],[43],[17],[],[44],[45],[14],[]]},{"h":"BİNGÖL EĞİTİM VE ARAŞTIRMA HASTANESİ","q":2,"p":[0,0,0,0],"t":[[34,46],[],[],[47],[],[],[],[],[],[]]},{"h":"BİTLİS TATVAN DEVLET HASTANESİ","q":2,"p":[0.9166,0.4665,0.2113,0.1738],"t":[[],[47,34,20,30,48,4],[28,49,24,50,25,33,51,52],[39,40,10,2],[9,16,7,45],[],[14],[8],[],[]]},{"h":"BURSA İNEGÖL DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[11],[],[27],[],[],[47],[],[],[],[]]},{"h":"BURSA ORHANGAZİ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[42],[],[],[27],[],[53],[],[],[54],[]]},{"h":"ÇORUM OSMANCIK DEVLET HASTANESİ","q":1,"p":[0.3084,0.0158,0.0109,0.0104],"t":[[],[55,31,14,44,51,56],[26],[16,57],[40,53],[58],[],[],[],[]]},{"h":"DENİZLİ ACIPAYAM DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[32,59],[],[],[],[],[],[],[],[26],[54]]},{"h":"ERZURUM NARMAN İLÇE DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[57],[27],[],[],[],[],[],[],[],[]]},{"h":"ESKİŞEHİR SİVRİHİSAR DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[26,55,60],[],[],[],[],[],[],[17],[],[]]},{"h":"GAZİANTEP DR. ERSİN ARSLAN EĞİTİM VE ARAŞTIRMA HASTANESİ","q":2,"p":[0,0,0,0],"t":[[18],[13,23,61],[],[9,54],[],[40,1],[],[],[],[]]},{"h":"GAZİANTEP ŞEHİTKAMİL DEVLET HASTANESİ","q":2,"p":[0,0,0,0],"t":[[43,15],[],[7,38],[],[54],[],[1],[],[],[]]},{"h":"GÜMÜŞHANE KELKİT DEVLET HASTANESİ","q":1,"p":[0.5862,0.2666,0.2666,0.2272],"t":[[],[39,40,62,15],[43],[37,63],[14],[57,44,64],[31,45],[],[],[]]},{"h":"GÜMÜŞHANE KÜRTÜN İLÇE DEVLET HASTANESİ","q":1,"p":[0.6391,0.255,0.1711,0.1601],"t":[[],[53,65],[37,66],[35,12,64],[63,67],[14,45],[],[31],[],[21]]},{"h":"HAKKARİ DEVLET HASTANESİ","q":1,"p":[0.6666,0.3332,0.3332,0.3332],"t":[[],[41,60],[],[],[],[35],[21],[],[],[]]},{"h":"HATAY ERZİN DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[37],[],[],[],[1],[],[],[],[],[]]},{"h":"KAHRAMANMARAŞ AFŞİN DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[17],[68],[],[],[],[19],[],[],[],[]]},{"h":"KAHRAMANMARAŞ ELBİSTAN DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[68],[],[],[],[19],[],[],[],[],[]]},{"h":"KAHRAMANMARAŞ NECİP FAZIL EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[19,64],[],[],[],[],[],[],[1],[],[]]},{"h":"KARAMAN EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[44,62],[],[],[],[],[],[],[],[],[]]},{"h":"KASTAMONU EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[50],[],[53],[23],[],[],[],[],[],[]]},{"h":"KASTAMONU İNEBOLU DEVLET HASTANESİ","q":1,"p":[0.7499,0.4406,0.3556,0.3304],"t":[[],[69],[70],[58,53],[12],[],[],[],[],[]]},{"h":"KAYSERİ FELAHİYE İLÇE DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[66,65],[],[],[],[],[],[],[],[],[]]},{"h":"KİLİS PROF. DR. ALAEDDİN YAVAŞCA DEVLET HASTANESİ","q":1,"p":[0.5377,0.2005,0.1925,0.1424],"t":[[],[19,58,17,71,0],[],[66],[69,31,44,64],[],[16,67],[],[53],[]]},{"h":"KIRKLARELİ BABAESKİ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[41],[],[],[],[],[],[53],[],[],[]]},{"h":"KIRKLARELİ LÜLEBURGAZ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[16],[],[],[],[],[],[],[],[],[]]},{"h":"KOCAELİ DİLOVASI DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[71,67],[],[],[],[],[],[],[],[27],[]]},{"h":"KOCAELİ KANDIRA ECZ. KAZIM DİNÇ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[14,61],[],[],[],[],[],[],[],[],[]]},{"h":"KONYA ÇUMRA DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[20,51],[],[31],[],[],[],[],[],[],[]]},{"h":"KÜTAHYA SİMAV DOÇ. DR.İSMAİL KARAKUYU DEVLET HASTANESİ","q":2,"p":[0,0,0,0],"t":[[21,10],[],[],[],[],[],[],[],[],[17]]},{"h":"MANİSA ALAŞEHİR DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[9,13],[],[54],[],[],[],[],[],[],[]]},{"h":"MERSİN MEZİTLİ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[23,72],[],[],[],[],[],[17],[],[],[26]]},{"h":"MUŞ BULANIK DEVLET HASTANESİ","q":1,"p":[1,1,1,0.9919],"t":[[],[],[73],[21,3],[71],[8],[],[],[],[]]},{"h":"MUŞ HASKÖY DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[47,73],[],[48],[32],[34],[],[],[],[],[]]},{"h":"NEVŞEHİR DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[48],[],[],[],[],[],[],[],[],[]]},{"h":"NİĞDE EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[7],[],[55],[],[],[25],[],[],[],[]]},{"h":"ORDU ŞEHİR HASTANESİ","q":2,"p":[0,0,0,0],"t":[[49,39,45],[],[56,74],[],[],[54],[],[],[],[40,27]]},{"h":"OSMANİYE DÜZİÇİ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[1],[],[],[],[47],[],[],[],[],[]]},{"h":"OSMANİYE EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[6],[1],[0],[],[],[],[],[],[],[]]},{"h":"RECEP TAYYİP ERDOĞAN ÜNİVERSİTESİ RİZE EĞİTİM VE ARAŞTIRMA HASTANESİ","q":4,"p":[0,0,0,0],"t":[[58,36,40,75,74],[],[],[],[26],[],[8,27],[],[],[16]]},{"h":"SAMSUN VEZİRKÖPRÜ DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[70,56],[],[],[],[],[],[],[40,27],[],[]]},{"h":"ŞANLIURFA HİLVAN ŞEHİT HALİT ŞİLTAK DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[76,12],[],[],[],[],[69],[],[],[34],[]]},{"h":"ŞANLIURFA ŞEHİR HASTANESİ","q":3,"p":[0.9724,0.8896,0.8564,0.8163],"t":[[],[21,49,18,63,76,42,12],[69,57,1,30,15],[8,71],[39],[16,37,67],[34,64],[14],[],[]]},{"h":"ŞANLIURFA VİRANŞEHİR DEVLET HASTANESİ","q":2,"p":[1,1,1,1],"t":[[],[],[35,21,63,76],[0],[8],[39],[],[34,64],[],[]]},{"h":"SİİRT EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0.5276,0.1399,0.1021,0.0908],"t":[[],[28,2,52],[14,11],[25],[37],[],[],[21],[],[]]},{"h":"ŞIRNAK CİZRE DR. SELAHATTİN CİZRELİOĞLU DEVLET HASTANESİ","q":1,"p":[0.5832,0.2176,0.1619,0.1396],"t":[[],[67,64],[32,3],[69,70,24,42],[],[],[],[],[21],[34]]},{"h":"ŞIRNAK ŞEHİT AYDOĞAN AYDIN DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[33],[],[36],[67],[],[],[54],[],[],[]]},{"h":"TEKİRDAĞ ERGENE DEVLET HASTANESİ","q":2,"p":[0,0,0,0],"t":[[63,53,54],[],[],[],[],[],[],[],[],[]]},{"h":"TOKAT NİKSAR DEVLET HASTANESİ","q":1,"p":[0.4304,0.058,0.0366,0.0366],"t":[[],[70,35,43,7,66,77],[16,71,47,20,44,45],[41],[57],[],[],[],[40],[]]},{"h":"TRABZON ŞEHİR HASTANESİ","q":2,"p":[0,0,0,0],"t":[[35,38,77],[54,74],[],[],[],[27],[],[],[],[]]},{"h":"TUNCELİ OVACIK İLÇE DEVLET HASTANESİ","q":1,"p":[0.75,0.3654,0.2035,0.148],"t":[[],[73,3],[19,58,67,34,60,64,65],[26],[41,25],[63],[],[],[16,45],[]]},{"h":"VAN ÇATAK DEVLET HASTANESİ","q":1,"p":[0,0,0,0],"t":[[78],[],[],[17,20,45],[21],[31],[],[],[],[]]},{"h":"VAN EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[31],[],[],[11],[],[34],[40],[],[],[]]},{"h":"YALOVA EĞİTİM VE ARAŞTIRMA HASTANESİ","q":1,"p":[0,0,0,0],"t":[[69,52],[],[],[],[27],[],[],[],[],[]]},{"h":"ZONGULDAK KARADENİZ EREĞLİ DEVLET HASTANESİ","q":1,"p":[0.3837,0.0484,0.0284,0.0168],"t":[[],[16,57,24,45,59,50,25],[9],[55,44],[58],[26],[],[53,54],[],[]]}];
+const $=i=>document.getElementById(i),E=D.findIndex(h=>h.h.includes('ERSİN ARSLAN'));
+const pc=x=>x<=0?'%0':x<.005?'<%1':x>.995&&x<.99995?'>%99':'%'+Math.round(x*100);
+D.forEach(h=>h.r=[Math.min(1,h.q/(h.t[0].length+1)),...h.p]);
+// simülasyon: siz hariç dünya; her tur için kazanma payınız
+const H=D.length,W=20000,P=new Float32Array(W*4*H);
+for(let w=0;w<W;w++){const seat=D.map(h=>h.q),done=new Uint8Array(100);
+ for(let k=0;k<5;k++)for(let h=0;h<H;h++){const c=D[h].t[k].filter(i=>!done[i]);if(!k&&h===E)c.push(99);
+  if(k)P[(w*4+k-1)*H+h]=seat[h]?Math.min(1,seat[h]/(c.length+1)):0;
+  for(let i=0,t=Math.min(seat[h],c.length);i<t;i++){const j=i+Math.floor(Math.random()*(c.length-i));[c[i],c[j]]=[c[j],c[i]];done[c[i]]=1;seat[h]--}}}
+const pick=['KİLİS','VİRANŞEHİR','İNEGÖL','ORHANGAZİ'].map(t=>D.findIndex(h=>h.h.includes(t)));
+const names=D.map((h,i)=>[h.h,i]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
+$('list').innerHTML='<div class="row"><span>1</span><span>'+D[E].h+'</span><div class="res" id="r0"></div></div>'+pick.map((s,k)=>`<div class="row"><span>${k+2}</span><select id="s${k}" aria-label="${k+2}. tercih">${names.map(([n,i])=>`<option value="${i}"${i===s?' selected':''}>${n}</option>`).join('')}</select><div class="res" id="r${k+1}"></div></div>`).join('')+'<div class="row"><span></span><span>Hiçbirine yerleşememe</span><div class="res" id="r5"></div></div>';
+function calc(){const e=Math.max(0,Math.floor(+$('riv').value||0)),f=Math.min(1,D[E].q/(D[E].t[0].length+1+e)),L=[0,1,2,3].map(k=>+$('s'+k).value),r=[0,0,0,0];let no=0;
+ for(let w=0;w<W;w++){let q=1;for(let k=0;k<4;k++){const p=L.indexOf(L[k])<k?0:P[(w*4+k)*H+L[k]];r[k]+=q*p;q*=1-p}no+=q}
+ $('r0').innerHTML=`<b>${pc(f)}</b>`;
+ r.forEach((x,k)=>$('r'+(k+1)).innerHTML=`<b>${pc((1-f)*x/W)}</b><small>${L.indexOf(L[k])<k?'aynı hastane iki kez':'1. kaçarsa '+pc(x/W)}</small>`);
+ $('r5').innerHTML=`<b>${pc((1-f)*no/W)}</b>`}
+$('riv').oninput=calc;$('list').onchange=calc;calc();
+const cols=[['Hastane',h=>h.h],['Kadro',h=>h.q],...[0,1,2,3,4].map(k=>[(k+1)+'. sıra',h=>h.r[k]])];let sc=3,dir=-1;
+$('hd').innerHTML=cols.map((c,i)=>`<th scope="col"><button data-i="${i}">${c[0]}</button></th>`).join('');
+$('hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dir=i===sc?-dir:i?-1:1;sc=i;draw()};
+function draw(){const q=$('q').value.toLocaleLowerCase('tr').trim(),g=cols[sc][1];
+ const R=D.filter(h=>(!$('open').checked||h.p[0]>0)&&h.h.toLocaleLowerCase('tr').includes(q)).sort((a,b)=>(sc?(g(a)-g(b))*dir:g(a).localeCompare(g(b),'tr')*dir)||b.r[2]-a.r[2]||b.r[3]-a.r[3]||b.r[4]-a.r[4]);
+ [...$('hd').children].forEach((t,i)=>i===sc?t.setAttribute('aria-sort',dir<0?'descending':'ascending'):t.removeAttribute('aria-sort'));
+ $('n').textContent=R.length+' hastane';
+ $('tb').innerHTML=R.map(h=>`<tr><td>${h.h}</td><td>${h.q}</td>${h.r.map(x=>`<td${x?` style="background:rgba(var(--heat),${(x*.6).toFixed(2)})"`:' class="z"'}>${pc(x)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="7">Eşleşen hastane yok. Aramayı değiştirin veya filtreyi kaldırın.</td></tr>'}
+$('q').oninput=$('open').onchange=draw;draw();
+</script>
+</body>
+</html>
